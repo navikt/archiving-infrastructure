@@ -34,6 +34,11 @@ inputs:
 runs:
   using: "composite"
   steps:
+    - name: 'nais/login when docker build to get chainguard images'
+      if: ${{ inputs.run_docker_build == 'true' }}
+      uses: nais/login@v0
+      with: 
+        team: team-soknad
     - name: 'Checkout, compile and Docker Build'
       shell: bash
 
