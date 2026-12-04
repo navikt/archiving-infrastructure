@@ -77,6 +77,7 @@ runs:
         # file-lock lets the parallel Maven processes safely share ~/.m2/repository.
         MVN_FLAGS="-B -ntp -Dcyclonedx.skip=true -DskipBomPlugin=true -Denforcer.skip=true"
         MVN_FLAGS="$MVN_FLAGS -Daether.syncContext.named.factory=file-lock -Daether.syncContext.named.nameMapper=file-gav"
+        MVN_FLAGS="$MVN_FLAGS -Dkotlin.compiler.daemon=false"
         if [[ "$skip_tests" == "true" ]]; then
           # Skips compilation of the tests as well, not just the execution of them
           MVN_FLAGS="$MVN_FLAGS -Dmaven.test.skip=true"
